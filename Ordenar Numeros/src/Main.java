@@ -13,8 +13,8 @@ public class Main {
         }
         System.out.println();
         for (int i = 0; i < num.length; i++) {
-            for (int j = 0; j < num.length; j++) {
-                if (num[i] < num[j]) {
+            for (int j = i; j < num.length; j++) {
+                if (num[i] > num[j]) {
                     aux = num[i];
                     num[i] = num[j];
                     num[j] = aux;
@@ -25,6 +25,7 @@ public class Main {
         for (int ints : num) {
             System.out.print(ints + " ");
         }
+        System.out.println();
         System.out.println();
         int[][] primitiva = new int[4][4];
         for (int i = 0; i < primitiva.length; i++) {
@@ -37,9 +38,14 @@ public class Main {
         System.out.println();
         int numK;
         for (int i = 0; i < primitiva.length; i++) {
-            for (int l = 0; l < primitiva.length; l++) {
+            for (int l = i; l < primitiva.length; l++) {
                 for (int j = 0; j < primitiva[i].length; j++) {
-                    for (int k = 0; k < primitiva[l].length; k++) {
+                    if (i == l) {
+                        numK = j;
+                    } else {
+                        numK = 0;
+                    }
+                    for (int k = numK; k < primitiva[l].length; k++) {
                         if (primitiva[i][j] > primitiva[l][k]) {
                             aux = primitiva[i][j];
                             primitiva[i][j] = primitiva[l][k];
